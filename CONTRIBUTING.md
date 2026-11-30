@@ -23,12 +23,12 @@
 
 | Type | Guidelines |
 | :--- | :--- |
-| **🐛 Bug Reports** | Use the issue template. Include minimal reproduction steps, expected vs actual behavior, and environment details (Node.js version). |
-| **✨ Feature Requests** | Describe the use case. Must fit the scope (utility functions, Laravel-style helpers, TypeScript). |
-| **🔤 String Helpers** | In `src/str.ts`. Use camelCase. No `any`. Add JSDoc. Maintain backward compatibility. |
-| **🔢 Number / Array Helpers** | In `src/number.ts` or `src/arrays.ts`. Cover edge cases (empty, NaN, null) in Vitest tests. |
-| **✅ Validation / Format** | In `src/validators.ts` or `src/formatters.ts`. Add no new dependency unless it is justified. |
-| **📦 Types & Exports** | Keep `src/index.ts` exports stable. Breaking changes require major version bump. |
+| **Bug Reports** | Use the issue template. Include minimal reproduction steps, expected vs actual behavior, and environment details (Node.js version). |
+| **Feature Requests** | Describe the use case. Must fit the scope (utility functions, Laravel-style helpers, TypeScript). |
+| **String Helpers** | In `src/str.ts`. Use camelCase. No `any`. Add JSDoc. Maintain backward compatibility. |
+| **Number / Array Helpers** | In `src/number.ts` or `src/arrays.ts`. Cover edge cases (empty, NaN, null) in Vitest tests. |
+| **Validation / Format** | In `src/validators.ts` or `src/formatters.ts`. Add no new dependency unless it is justified. |
+| **Types & Exports** | Keep `src/index.ts` exports stable. Breaking changes require major version bump. |
 
 ---
 
@@ -46,6 +46,23 @@
 | `make test` | Vitest | Run the unit tests. |
 | `make test-coverage` | Vitest | Run the unit tests with the coverage report (`coverage/`): 75 % at least, as the base requires. |
 | `make bats` | BATS | Run shell script integration tests. |
+
+---
+
+## Documentation site
+
+The site has a usage guide and the reference of the API. The reference is **generated** from the source by TypeDoc, so it cannot drift from the code: write the TSDoc comment of a function where the function is written.
+
+| Where | What |
+| :--- | :--- |
+| `docs/data/guides/*.md` | The guides, written by hand, with their own front matter. |
+| `docs/astro.extend.mjs` | The reference of the API (TypeDoc and its options). Not published by the setup. |
+| `docs/data/site.json` | What the site says that `package.json` does not. |
+| The rest of `docs/` | The generic part of the site, published by `@zairakai/js-dev-tools` (`setup-project.sh --publish=docs`): do not edit it here. |
+
+- Try the site: in the Node image, `cd docs && npm ci && npm run build`, then serve `docs/dist`.
+- The job `pages` of the pipeline builds the site of every released version from its own tag, and of `main` as `next`. Only the latest version is indexed.
+- The pages, the assets and `docs/node_modules` are not committed.
 
 ---
 

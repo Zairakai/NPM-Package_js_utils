@@ -237,9 +237,10 @@ teardown() {
   assert_file_not_contains "${PROJECT_ROOT}/README.md" "npm-packages%2Fhelpers"
 }
 
-@test "the README shows the icon, not the banner" {
-  assert_file_contains "${PROJECT_ROOT}/README.md" "assets/icon.png"
-  assert_file_not_contains "${PROJECT_ROOT}/README.md" "assets/banner.png"
+@test "the README opens with the banner" {
+  assert_file_contains "${PROJECT_ROOT}/README.md" "assets/banner.png"
+  run head -n 1 "${PROJECT_ROOT}/README.md"
+  [[ "$output" == '<p align="center">' ]]
 }
 
 @test "no table of the Markdown files has lost the start of its separator line" {
@@ -251,16 +252,15 @@ teardown() {
   [ -z "$output" ]
 }
 
-@test "the README folds its long sections in details" {
-  for title in "Fluent numbers" "State tracking" "Validation"; do
-    assert_file_contains "${PROJECT_ROOT}/README.md" "<summary>${title}"
-  done
+@test "the README points to the usage guide and to the reference of the site" {
+  assert_file_contains "${PROJECT_ROOT}/README.md" "/guides/usage/"
+  assert_file_contains "${PROJECT_ROOT}/docs/data/guides/usage.md" "## Fluent strings"
 }
 
 @test "no file says that the package has no dependency: it depends on dayjs" {
   cd "${PROJECT_ROOT}"
 
-  run git grep -niE -e 'zero[ -]?dependenc' -e 'zero external' -e 'no dependenc' -- README.md CONTRIBUTING.md SECURITY.md package.json docs/index.md docs/.vitepress/config.ts assets/banner.svg
+  run git grep -niE -e 'zero[ -]?dependenc' -e 'zero external' -e 'no dependenc' -- README.md CONTRIBUTING.md SECURITY.md package.json docs/data assets/banner.svg
 
   [ "$status" -eq 1 ]
   [ -z "$output" ]
