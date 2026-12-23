@@ -35,6 +35,7 @@ export class Stringable {
    */
   title(): this {
     this.value = formatters.titleCase(this.value)
+
     return this
   }
 
@@ -45,6 +46,7 @@ export class Stringable {
    */
   slug(): this {
     this.value = formatters.slugify(this.value)
+
     return this
   }
 
@@ -55,6 +57,7 @@ export class Stringable {
    */
   snake(): this {
     this.value = formatters.snakeCase(this.value)
+
     return this
   }
 
@@ -65,6 +68,7 @@ export class Stringable {
    */
   kebab(): this {
     this.value = formatters.kebabCase(this.value)
+
     return this
   }
 
@@ -75,6 +79,7 @@ export class Stringable {
    */
   camel(): this {
     this.value = formatters.camelCase(this.value)
+
     return this
   }
 
@@ -85,6 +90,7 @@ export class Stringable {
    */
   studly(): this {
     this.value = formatters.studlyCase(this.value)
+
     return this
   }
 
@@ -100,6 +106,7 @@ export class Stringable {
     if (this.value.endsWith('…') && end !== '…') {
       this.value = this.value.slice(0, -1) + end
     }
+
     return this
   }
 
@@ -111,6 +118,7 @@ export class Stringable {
    */
   append(...values: unknown[]): this {
     this.value += values.join('')
+
     return this
   }
 
@@ -122,6 +130,7 @@ export class Stringable {
    */
   prepend(...values: unknown[]): this {
     this.value = values.join('') + this.value
+
     return this
   }
 
@@ -133,6 +142,7 @@ export class Stringable {
    */
   finish(cap: string): this {
     this.value = formatters.strFinish(this.value, cap)
+
     return this
   }
 
@@ -144,6 +154,7 @@ export class Stringable {
    */
   start(prefix: string): this {
     this.value = formatters.strStart(this.value, prefix)
+
     return this
   }
 
@@ -156,6 +167,7 @@ export class Stringable {
    */
   replace(search: string | RegExp, replace: string): this {
     this.value = this.value.replace(search, replace)
+
     return this
   }
 
@@ -175,6 +187,7 @@ export class Stringable {
         : `${search.flags}g`
       this.value = this.value.replace(new RegExp(search.source, flags), replace)
     }
+
     return this
   }
 
@@ -185,6 +198,7 @@ export class Stringable {
    */
   reverse(): this {
     this.value = formatters.strReverse(this.value)
+
     return this
   }
 
@@ -198,6 +212,7 @@ export class Stringable {
    */
   mask(character: string, index: number, length?: number): this {
     this.value = formatters.strMask(this.value, character, index, length)
+
     return this
   }
 
@@ -214,6 +229,7 @@ export class Stringable {
       const pattern = new RegExp(`^[${chars}]+|[${chars}]+$`, 'g')
       this.value = this.value.replace(pattern, '')
     }
+
     return this
   }
 
@@ -224,6 +240,7 @@ export class Stringable {
    */
   lower(): this {
     this.value = this.value.toLowerCase()
+
     return this
   }
 
@@ -234,6 +251,7 @@ export class Stringable {
    */
   upper(): this {
     this.value = this.value.toUpperCase()
+
     return this
   }
 
@@ -244,6 +262,7 @@ export class Stringable {
    */
   capitalize(): this {
     this.value = formatters.capitalize(this.value)
+
     return this
   }
 
@@ -257,6 +276,7 @@ export class Stringable {
     if (Array.isArray(needles)) {
       return formatters.strContainsAny(this.value, needles)
     }
+
     return this.value.includes(needles)
   }
 
@@ -280,6 +300,7 @@ export class Stringable {
     if (Array.isArray(needles)) {
       return needles.some((needle) => this.value.startsWith(needle))
     }
+
     return this.value.startsWith(needles)
   }
 
@@ -293,6 +314,7 @@ export class Stringable {
     if (Array.isArray(needles)) {
       return needles.some((needle) => this.value.endsWith(needle))
     }
+
     return this.value.endsWith(needles)
   }
 
@@ -322,6 +344,7 @@ export class Stringable {
     if (shouldExecute) {
       callback(this)
     }
+
     return this
   }
 
@@ -333,6 +356,7 @@ export class Stringable {
    */
   tap(callback: (str: this) => void): this {
     callback(this)
+
     return this
   }
 }
@@ -417,6 +441,7 @@ export const Str = {
    */
   limit: (value: string, size: number, end = '…') => {
     const result = formatters.strLimit(value, size)
+
     return result.endsWith('…') && end !== '…'
       ? result.slice(0, -1) + end
       : result
@@ -435,6 +460,7 @@ export const Str = {
     for (let i = 0; i < length; i++) {
       result += chars.charAt(Math.floor(Math.random() * chars.length))
     }
+
     return result
   },
 

@@ -89,6 +89,7 @@ export class Numberable {
     }
     const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB']
     const i = Math.floor(Math.log(this.value) / Math.log(1024))
+
     return `${parseFloat((this.value / Math.pow(1024, i)).toFixed(precision))} ${units[i]}`
   }
 
@@ -104,6 +105,7 @@ export class Numberable {
     }
     const units = ['', 'K', 'M', 'B', 'T']
     const i = Math.floor(Math.log10(this.value) / 3)
+
     return `${parseFloat((this.value / Math.pow(1000, i)).toFixed(precision))}${units[i]}`
   }
 
@@ -115,6 +117,7 @@ export class Numberable {
   ordinal(): string {
     const s = ['th', 'st', 'nd', 'rd']
     const v = this.value % 100
+
     return this.value + ((s[(v - 20) % 10] ?? s[v] ?? s[0]) as string)
   }
 
@@ -127,6 +130,7 @@ export class Numberable {
    */
   clamp(min: number, max: number): this {
     this.value = Math.min(Math.max(this.value, min), max)
+
     return this
   }
 
@@ -152,6 +156,7 @@ export class Numberable {
    */
   add(value: number): this {
     this.value += value
+
     return this
   }
 
@@ -163,6 +168,7 @@ export class Numberable {
    */
   sub(value: number): this {
     this.value -= value
+
     return this
   }
 
@@ -174,6 +180,7 @@ export class Numberable {
    */
   mul(value: number): this {
     this.value *= value
+
     return this
   }
 
@@ -187,6 +194,7 @@ export class Numberable {
     if (value !== 0) {
       this.value /= value
     }
+
     return this
   }
 
@@ -199,6 +207,7 @@ export class Numberable {
   round(precision: number = 0): this {
     const factor = Math.pow(10, precision)
     this.value = Math.round(this.value * factor) / factor
+
     return this
   }
 
@@ -211,6 +220,7 @@ export class Numberable {
   ceil(precision: number = 0): this {
     const factor = Math.pow(10, precision)
     this.value = Math.ceil(this.value * factor) / factor
+
     return this
   }
 
@@ -223,6 +233,7 @@ export class Numberable {
   floor(precision: number = 0): this {
     const factor = Math.pow(10, precision)
     this.value = Math.floor(this.value * factor) / factor
+
     return this
   }
 
@@ -252,6 +263,7 @@ export class Numberable {
     if (shouldExecute) {
       callback(this)
     }
+
     return this
   }
 }

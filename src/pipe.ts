@@ -14,6 +14,7 @@ export function pipe<T>(value: T) {
      */
     through<U>(fn: (input: T) => U) {
       const result = fn(value)
+
       return pipe(result)
     },
 

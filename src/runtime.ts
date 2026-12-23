@@ -24,6 +24,7 @@ export function isRecord(value: unknown): value is GenericRecord {
  */
 export const tap = <T>(value: T, callback: (value: T) => void): T => {
   callback(value)
+
   return value
 }
 

@@ -19,6 +19,7 @@ export class Validator {
     rules: T | z.ZodObject<T>,
   ) {
     const schema = rules instanceof z.ZodObject ? rules : z.object(rules)
+
     return new ValidationInstance(data, schema)
   }
 
@@ -35,6 +36,7 @@ export class Validator {
     rules: T | z.ZodObject<T>,
   ) {
     const schema = rules instanceof z.ZodObject ? rules : z.object(rules)
+
     return schema.parse(data)
   }
 
@@ -120,6 +122,7 @@ export class ValidationInstance<T extends z.ZodTypeAny> {
    */
   firstError(field: string): string | undefined {
     const fieldErrors = this.errors()[field]
+
     return fieldErrors ? fieldErrors[0] : undefined
   }
 
@@ -133,6 +136,7 @@ export class ValidationInstance<T extends z.ZodTypeAny> {
     if (!this.result.success) {
       throw new Error('Validation failed')
     }
+
     return this.result.data as z.infer<T>
   }
 
@@ -145,6 +149,7 @@ export class ValidationInstance<T extends z.ZodTypeAny> {
     if (this.result.success) {
       return []
     }
+
     return this.result.error.issues.map(
       (err: z.ZodIssue) => `${err.path.join('.')}: ${err.message}`,
     )
