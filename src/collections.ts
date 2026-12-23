@@ -72,6 +72,7 @@ export class EnhancedArray<T> extends Array<T> {
    */
   syncOriginal(): this {
     this.originalItems = structuredClone(Array.from(this))
+
     return this
   }
 
@@ -166,6 +167,7 @@ export class EnhancedArray<T> extends Array<T> {
     }
 
     const seen = new Set()
+
     return new EnhancedArray(
       ...this.filter((item) => {
         const value = item && typeof item === 'object' ? item[key] : item
@@ -173,6 +175,7 @@ export class EnhancedArray<T> extends Array<T> {
           return false
         }
         seen.add(value)
+
         return true
       }),
     )
@@ -189,6 +192,7 @@ export class EnhancedArray<T> extends Array<T> {
     for (let i = 0; i < this.length; i += size) {
       chunks.push(new EnhancedArray(...this.slice(i, i + size)))
     }
+
     return chunks
   }
 
@@ -294,6 +298,7 @@ export class EnhancedArray<T> extends Array<T> {
           if (Array.isArray(row)) {
             return row[i] ?? null
           }
+
           return i === 0 ? row : null
         }),
       )
@@ -350,6 +355,7 @@ export class EnhancedArray<T> extends Array<T> {
         }
         seen.add(value)
       }
+
       return false
     }
 
@@ -453,6 +459,7 @@ export class EnhancedArray<T> extends Array<T> {
     }
 
     const weight = index - lower
+
     return (
       (sorted[lower] as number) * (1 - weight) +
       (sorted[upper] as number) * weight
@@ -496,6 +503,7 @@ export class EnhancedArray<T> extends Array<T> {
     ): Generator<unknown[]> {
       if (index === arrays.length) {
         yield [...current]
+
         return
       }
 
@@ -573,6 +581,7 @@ export class EnhancedArray<T> extends Array<T> {
    */
   before(item: T): T | undefined {
     const index = this.indexOf(item)
+
     return index > 0 ? this[index - 1] : undefined
   }
 
@@ -584,6 +593,7 @@ export class EnhancedArray<T> extends Array<T> {
    */
   after(item: T): T | undefined {
     const index = this.indexOf(item)
+
     return index >= 0 && index < this.length - 1 ? this[index + 1] : undefined
   }
 
@@ -672,6 +682,7 @@ export class EnhancedArray<T> extends Array<T> {
             extracted[key] = item[key]
           }
         }
+
         return extracted
       }),
     )
@@ -687,8 +698,10 @@ export class EnhancedArray<T> extends Array<T> {
   firstOrPush(item: T): T {
     if (this.length === 0) {
       this.push(item)
+
       return item
     }
+
     return this[0] as T
   }
 
@@ -703,6 +716,7 @@ export class EnhancedArray<T> extends Array<T> {
     for (let i = n - 1; i < this.length; i += n) {
       result.push(this[i] as T)
     }
+
     return result
   }
 
@@ -790,8 +804,10 @@ export class EnhancedArray<T> extends Array<T> {
         for (const [key, value] of Object.entries(item)) {
           converted[key] = convert(value)
         }
+
         return converted
       }
+
       return item
     }
 
@@ -808,6 +824,7 @@ export class EnhancedArray<T> extends Array<T> {
 function withLength(length: number): EnhancedArray<unknown> {
   const collection = new EnhancedArray<unknown>()
   collection.length = length
+
   return collection
 }
 
@@ -904,6 +921,7 @@ export class EnhancedMap<K, V> extends Map<K, V> {
     for (const [key, value] of this) {
       obj[String(key)] = value
     }
+
     return obj
   }
 }

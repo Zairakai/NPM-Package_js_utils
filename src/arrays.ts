@@ -23,6 +23,7 @@ export const arrayAdd = <T>(
       >)
     : { ...(array as Record<string, T>) }
   result[key] = value
+
   return result
 }
 
@@ -36,10 +37,12 @@ export const arrayCollapse = <T>(array: T[][]): T[] => {
   if (!Array.isArray(array)) {
     return []
   }
+
   return array.reduce((flat, item) => {
     if (Array.isArray(item)) {
       return flat.concat(item)
     }
+
     return flat.concat([item as unknown as T])
   }, [] as T[])
 }
@@ -56,6 +59,7 @@ export const arrayDivide = <T>(array: T[]): [string[], T[]] => {
   }
   const keys = array.map((_, index) => index.toString())
   const values = [...array]
+
   return [keys, values]
 }
 
@@ -96,6 +100,7 @@ export const arrayExcept = <T>(array: T[], keys: string[]): T[] => {
   if (!Array.isArray(array) || !Array.isArray(keys)) {
     return array
   }
+
   return array.filter((_, index) => !keys.includes(index.toString()))
 }
 
@@ -241,6 +246,7 @@ export const arrayOnly = <T>(array: T[], keys: string[]): T[] => {
   if (!Array.isArray(array) || !Array.isArray(keys)) {
     return []
   }
+
   return array.filter((_, index) => keys.includes(index.toString()))
 }
 
@@ -259,6 +265,7 @@ export const arrayWhere = <T>(
   if (!Array.isArray(array)) {
     return []
   }
+
   return array.filter(callback)
 }
 
@@ -276,6 +283,7 @@ export const arrayPluck = <T, K extends keyof T>(
   if (!Array.isArray(array)) {
     return []
   }
+
   return array
     .map((item) => (item && typeof item === 'object' ? item[key] : undefined))
     .filter((value) => value !== undefined) as T[K][]
@@ -329,12 +337,14 @@ export const arrayUnique = <T>(array: T[], key?: keyof T): T[] => {
   }
 
   const seen = new Set()
+
   return array.filter((item) => {
     const value = item && typeof item === 'object' ? item[key] : item
     if (seen.has(value)) {
       return false
     }
     seen.add(value)
+
     return true
   })
 }

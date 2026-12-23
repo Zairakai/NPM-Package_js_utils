@@ -17,5 +17,6 @@ export default {
     'prettier',
     'markdownlint',
   ],
-  ignoreDependencies: ['sort-package-json'],
+  // The parent package comes with @zairakai/js-dev-tools: .markdownlint.json extends it
+  ignoreDependencies: ['sort-package-json', '@stanislas-poisson/js-dev-tools'],
 }

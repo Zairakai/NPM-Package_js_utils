@@ -30,6 +30,7 @@ export const isEqual = (a: unknown, b: unknown): boolean => {
           return false
         }
       }
+
       return true
     }
 
@@ -42,6 +43,7 @@ export const isEqual = (a: unknown, b: unknown): boolean => {
           return false
         }
       }
+
       return true
     }
 
@@ -54,6 +56,7 @@ export const isEqual = (a: unknown, b: unknown): boolean => {
           return false
         }
       }
+
       return true
     }
 

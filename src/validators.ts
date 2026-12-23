@@ -138,8 +138,10 @@ export const isNumeric = (value: unknown): value is number | string => {
   }
   if (typeof value === 'string') {
     const num = Number(value.trim())
+
     return value.trim() !== '' && !isNaN(num) && isFinite(num)
   }
+
   return false
 }
 
@@ -154,6 +156,7 @@ export const isEmail = (value: unknown): value is string => {
     return false
   }
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
   return emailRegex.test(value)
 }
 
@@ -169,6 +172,7 @@ export const isUrl = (value: unknown): value is string => {
   }
   try {
     new URL(value)
+
     return true
   } catch {
     return false
@@ -200,6 +204,7 @@ export const isEmpty = (value: unknown): boolean => {
   if (isBoolean(value)) {
     return isFalse(value)
   }
+
   return false
 }
 
@@ -224,6 +229,7 @@ export const isBlank = (value: unknown): boolean => {
   if (typeof value === 'string') {
     return value.trim() === ''
   }
+
   return isEmpty(value)
 }
 
@@ -284,6 +290,7 @@ export const isJson = (value: unknown): boolean => {
 
   try {
     JSON.parse(value)
+
     return true
   } catch {
     return false
@@ -325,6 +332,7 @@ export const isMacAddress = (value: unknown): boolean => {
 
   // MAC address patterns: XX:XX:XX:XX:XX:XX or XX-XX-XX-XX-XX-XX
   const macPattern = /^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$/
+
   return macPattern.test(value)
 }
 
@@ -338,6 +346,7 @@ export const isUuid = (value: unknown): value is string => {
   if (typeof value !== 'string') {
     return false
   }
+
   return /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
     value,
   )
@@ -359,6 +368,7 @@ export const isIp = (value: unknown): value is string => {
   if (ipv4.test(value)) {
     return value.split('.').every((part) => {
       const n = Number(part)
+
       return n >= 0 && n <= 255 && String(n) === part
     })
   }
@@ -366,5 +376,6 @@ export const isIp = (value: unknown): value is string => {
   // IPv6 (covers full, compressed, and loopback forms)
   const ipv6 =
     /^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|::|(([0-9a-fA-F]{1,4}:){0,7}:)|(:[0-9a-fA-F]{1,4}){1,7}|(([0-9a-fA-F]{1,4}:){1,7}:)|(([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4})|::1)$/
+
   return ipv6.test(value)
 }

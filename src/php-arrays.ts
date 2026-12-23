@@ -21,6 +21,7 @@ export const array_chunk = <T>(array: T[], size: number): T[][] => {
   for (let i = 0; i < array.length; i += size) {
     chunks.push(array.slice(i, i + size))
   }
+
   return chunks
 }
 
@@ -38,6 +39,7 @@ export const array_filter = <T>(
   if (!callback) {
     return array.filter((item) => Boolean(item))
   }
+
   return array.filter(callback)
 }
 
@@ -123,6 +125,7 @@ export const array_slice = <T>(
 ): T[] => {
   const start = offset < 0 ? Math.max(0, array.length + offset) : offset
   const end = length !== undefined ? start + length : undefined
+
   return array.slice(start, end)
 }
 
@@ -144,6 +147,7 @@ export const array_splice = <T>(
   const result = [...array]
   const actualLength = length ?? result.length - offset
   result.splice(offset, actualLength, ...replacement)
+
   return result
 }
 
@@ -166,6 +170,7 @@ export const array_keys = <T>(array: T[]): number[] => {
  */
 export const array_search = <T>(needle: T, haystack: T[]): number | false => {
   const index = haystack.indexOf(needle)
+
   return index !== -1 ? index : false
 }
 
@@ -188,6 +193,7 @@ export const array_key_exists = <T>(key: number, array: T[]): boolean => {
  */
 export const array_pop = <T>(array: T[]): T | undefined => {
   const result = [...array]
+
   return result.pop()
 }
 
@@ -210,6 +216,7 @@ export const array_push = <T>(array: T[], ...values: T[]): T[] => {
  */
 export const array_shift = <T>(array: T[]): T | undefined => {
   const result = [...array]
+
   return result.shift()
 }
 
@@ -281,6 +288,7 @@ export const array_flip = <T extends string | number>(
   array.forEach((value, index) => {
     result[String(value)] = index
   })
+
   return result
 }
 
@@ -298,6 +306,7 @@ export const array_count_values = <T extends string | number>(
     const key = String(value)
     result[key] = (result[key] ?? 0) + 1
   })
+
   return result
 }
 
@@ -314,6 +323,7 @@ export const array_intersect = <T>(...arrays: T[][]): T[] => {
   }
 
   const first = arrays[0] as T[]
+
   return first.filter((item) =>
     arrays.slice(1).every((arr) => arr.includes(item)),
   )
@@ -328,6 +338,7 @@ export const array_intersect = <T>(...arrays: T[][]): T[] => {
  */
 export const array_diff = <T>(array1: T[], ...arrays: T[][]): T[] => {
   const otherItems = new Set(arrays.flat())
+
   return array1.filter((item) => !otherItems.has(item))
 }
 
@@ -411,6 +422,7 @@ export const uksort = <T>(
 ): T[] => {
   const indices = Array.from({ length: array.length }, (_, i) => i)
   const sortedIndices = indices.sort(compareFunction)
+
   return sortedIndices.map((i) => array[i] as T)
 }
 
@@ -426,6 +438,7 @@ export const shuffle = <T>(array: T[]): T[] => {
     const j = Math.floor(Math.random() * (i + 1))
     ;[result[i], result[j]] = [result[j] as T, result[i] as T]
   }
+
   return result
 }
 
