@@ -52,6 +52,7 @@ export class Objectable<T extends Record<string, unknown>> {
    */
   syncOriginal(): this {
     this.originalValue = structuredClone(this.value)
+
     return this
   }
 
@@ -68,6 +69,7 @@ export class Objectable<T extends Record<string, unknown>> {
         data_get(this.value, key),
       )
     }
+
     return !isEqual(this.originalValue, this.value)
   }
 
@@ -110,6 +112,7 @@ export class Objectable<T extends Record<string, unknown>> {
    */
   dataSet(key: string, value: unknown): this {
     data_set(this.value, key, value)
+
     return this
   }
 
@@ -127,6 +130,7 @@ export class Objectable<T extends Record<string, unknown>> {
         result[k] = this.value[k]
       }
     })
+
     return new Objectable(result as Pick<T, K>)
   }
 
@@ -142,6 +146,7 @@ export class Objectable<T extends Record<string, unknown>> {
       const k = key as string
       delete result[k]
     })
+
     return new Objectable(result as Omit<T, K>)
   }
 
@@ -156,6 +161,7 @@ export class Objectable<T extends Record<string, unknown>> {
     for (const [key, val] of Object.entries(this.value)) {
       result[key] = callback(val as T[keyof T], key as keyof T)
     }
+
     return result
   }
 
@@ -173,6 +179,7 @@ export class Objectable<T extends Record<string, unknown>> {
       }
     }
     this.value = result as T
+
     return this
   }
 
@@ -217,9 +224,11 @@ export class Objectable<T extends Record<string, unknown>> {
           result[key] = srcVal
         }
       }
+
       return result
     }
     this.value = merge(this.value, other) as T
+
     return this
   }
 
@@ -288,6 +297,7 @@ export class Objectable<T extends Record<string, unknown>> {
     if (shouldExecute) {
       callback(this)
     }
+
     return this
   }
 }

@@ -147,5 +147,6 @@ export const safeValidateSchema = <T>(
   const errors = result.error.issues.map(
     (err: z.ZodIssue) => `${err.path.join('.')}: ${err.message}`,
   )
+
   return { success: false, errors }
 }

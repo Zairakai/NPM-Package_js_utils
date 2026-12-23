@@ -14,6 +14,7 @@ export const capitalize = (value: unknown): string => {
   }
 
   const stringValue = String(value)
+
   return (
     stringValue.charAt(0).toUpperCase() + stringValue.slice(1).toLowerCase()
   )
@@ -55,6 +56,7 @@ export const strLimit = (value: unknown, size: number): string => {
   }
 
   const stringValue = String(value)
+
   return stringValue.length <= size
     ? stringValue
     : `${stringValue.slice(0, size)}…`
@@ -95,6 +97,7 @@ export const strContainsAll = (
   if (!haystack || !Array.isArray(needles)) {
     return false
   }
+
   return needles.every((needle) => haystack.includes(needle))
 }
 
@@ -112,6 +115,7 @@ export const strContainsAny = (
   if (!haystack || !Array.isArray(needles)) {
     return false
   }
+
   return needles.some((needle) => haystack.includes(needle))
 }
 
@@ -130,6 +134,7 @@ export const strFinish = (value: string, cap: string): string => {
   if (!cap) {
     return value
   }
+
   return value.endsWith(cap) ? value : value + cap
 }
 
@@ -147,6 +152,7 @@ export const strStart = (value: string, prefix: string): string => {
   if (!prefix) {
     return value
   }
+
   return value.startsWith(prefix) ? value : prefix + value
 }
 
@@ -165,6 +171,7 @@ export const strPadBoth = (str: string, length: number, pad = ' '): string => {
   const totalPad = length - str.length
   const leftPad = Math.floor(totalPad / 2)
   const rightPad = totalPad - leftPad
+
   return pad.repeat(leftPad) + str + pad.repeat(rightPad)
 }
 
@@ -220,6 +227,7 @@ export const strRemove = (
     return subject
   }
   const flags = caseSensitive ? 'g' : 'gi'
+
   return subject.replace(
     new RegExp(search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), flags),
     '',
@@ -246,6 +254,7 @@ export const strMask = (
   }
   const start = Math.max(0, index)
   const end = length !== undefined ? start + length : str.length
+
   return (
     str.substring(0, start) + character.repeat(end - start) + str.substring(end)
   )
@@ -264,6 +273,7 @@ export const strWordCount = (str: string, characters?: string): number => {
     return 0
   }
   const pattern = characters ? new RegExp(`[${characters}\\s]+`) : /\s+/
+
   return str
     .trim()
     .split(pattern)
@@ -286,6 +296,7 @@ export const strWords = (value: string, words = 100, end = '...'): string => {
   if (wordArray.length <= words) {
     return value
   }
+
   return wordArray.slice(0, words).join(' ') + end
 }
 
@@ -298,6 +309,7 @@ export const strWords = (value: string, words = 100, end = '...'): string => {
  */
 export const camelCase = (value: string): string => {
   const studly = studlyCase(value)
+
   return studly.charAt(0).toLowerCase() + studly.slice(1)
 }
 
